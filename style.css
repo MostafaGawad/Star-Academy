@@ -1,0 +1,288 @@
+/* 1. إعدادات الصفحة العامة */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body { 
+    font-family: 'Segoe UI', Tahoma, sans-serif; 
+    background: #f0f2f5; 
+    padding: 20px; 
+    display: flex; 
+    justify-content: center; 
+    min-height: 100vh;
+}
+
+/* 2. الحاوية الرئيسية */
+.container { 
+    display: flex; 
+    flex-direction: row; 
+    gap: 20px; 
+    background: white; 
+    padding: 20px; 
+    border-radius: 15px; 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+    width: 95%; 
+    max-width: 1250px;
+}
+
+/* 3. القائمة الجانبية (الأدوات) */
+.sidebar { 
+    width: 320px; 
+    display: flex; 
+    flex-direction: column; 
+    gap: 15px; 
+    flex-shrink: 0;
+    background-color: #ffffff;
+}
+
+/* 4. منطقة عرض الشهادة (الكانفاس) */
+.canvas-area { 
+    flex-grow: 1; 
+    display: flex; 
+    justify-content: center; 
+    align-items: flex-start;
+    background: #555; /* خلفية داكنة لإبراز الشهادة */
+    border-radius: 10px;
+    padding: 15px;
+    overflow: auto; /* يسمح بالتمرير إذا كانت الشهادة أكبر من الشاشة */
+}
+
+canvas { 
+    border: 1px solid #ddd; 
+    max-width: 100%; /* حماية من الخروج عن حدود الشاشة */
+    height: auto !important; 
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* 5. تنسيق عناصر التحكم (Input, Labels) */
+.control-group { display: flex; flex-direction: column; gap: 8px; }
+label { font-weight: bold; color: #334155; font-size: 14px; }
+
+input[type="text"], 
+input[type="file"], 
+select, 
+.selected-item { 
+    padding: 12px; 
+    border: 1px solid #cbd5e1; 
+    border-radius: 8px; 
+    width: 100%;
+    font-size: 14px;
+}
+
+input[type="color"] { 
+    width: 100%; 
+    height: 45px; 
+    border: none; 
+    cursor: pointer; 
+    border-radius: 8px; 
+}
+
+/* 6. القائمة المنسدلة المخصصة (شبكة الإطارات) */
+.custom-dropdown { position: relative; width: 100%; }
+
+.dropdown-options {
+    display: none; 
+    position: absolute;
+    top: 110%;
+    left: 0;
+    width: 100%;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 10px;
+    z-index: 1000;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 10px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.dropdown-options.active { display: grid; }
+
+.option {
+    background: #f1f5f9;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    padding: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.option:hover { border-color: #2563eb; background: #eff6ff; }
+.option img { width: 100%; height: 70px; object-fit: contain; }
+
+.no-frame {
+    grid-column: span 2;
+    color: #ef4444;
+    font-size: 13px;
+    font-weight: bold;
+    padding: 10px;
+    text-align: center;
+}
+
+/* 7. زر التحميل (PDF) */
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    min-height: 100%; /* لضمان استغلال الطول الكامل */
+}
+
+.btn-pdf {
+    margin-top: auto; /* هذا السطر هو السر في دفع الزر للأسفل تماماً */
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+    transition: 0.3s;
+}
+
+/* في حالة الهاتف، اجعل الزر يظهر بعد منطقة المعاينة */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+    .sidebar {
+        order: 2; /* الأدوات والزر في الأسفل */
+    }
+    .canvas-area {
+        order: 1; /* الشهادة في الأعلى */
+    }
+    .btn-pdf {
+        margin-top: 20px; /* مسافة بسيطة في الجوال */
+    }
+}
+
+.btn-pdf:hover {
+    background: linear-gradient(135deg, #030158 0%, #1d4ed8 100%);
+    transform: translateY(-2px);
+}
+
+.btn-pdf:active { transform: translateY(1px); }
+
+/* 8. --- دعم الهواتف والشاشات الصغيرة --- */
+@media (max-width: 850px) {
+    body { padding: 10px; }
+    
+    .container { 
+        flex-direction: column; /* ترتيب رأسي للهاتف */
+        padding: 15px; 
+    }
+    
+    .sidebar { 
+        width: 100%; 
+        order: 2; /* الأدوات تظهر تحت الشهادة */
+    }
+    
+    .canvas-area { 
+        width: 100%; 
+        order: 1; /* الشهادة تظهر في الأعلى أولاً */
+        min-height: 300px;
+    }
+
+    .btn-pdf {
+        margin-top: 20px;
+    }
+}
+/* تنسيق البار العلوي */
+/* تنسيق البار العلوي المطور */
+/* 1. الشريط العلوي - تم تعديل الألوان والتوزيع */
+.top-bar {
+    width: 100%;
+    height: 80px; /* تقليل الطول قليلاً ليكون أنحف وأجمل */
+    background-color: #2c6372; /* لون رمادي داكن مطفي احترافي */
+    display: flex;
+    align-items: center;
+    padding: 0 30px;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.15);
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1001;
+    direction: rtl;
+}
+
+/* 2. حل مشكلة التغطية (أهم جزء) */
+body {
+    /* هذه المسافة تضمن أن المحتوى يبدأ بعد الشريط العلوي مباشرة ولا يختفي تحته */
+    padding-top: 100px; 
+    margin: 0;
+    background-color: #f0f2f5;
+}
+
+/* 3. اللوجو في اليمين */
+.logo-section {
+    display: flex;
+    align-items: center;
+    position: absolute;
+    right: 30px;
+}
+
+.site-logo {
+    height: 60px; /* حجم متناسق مع طول البار الجديد */
+    width: auto;
+    transition: transform 0.3s ease;
+}
+
+.site-logo:hover {
+    transform: scale(1.05); /* حركة خفيفة عند تمرير الماوس */
+}
+
+/* 4. العنوان في المنتصف */
+.site-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #dfe6e9; /* لون نص فاتح يتناسب مع الخلفية الداكنة */
+    margin: 0 auto;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+}
+
+/* 5. التجاوب مع الجوال */
+@media (max-width: 768px) {
+    .top-bar {
+        height: 70px;
+    }
+    body {
+        padding-top: 90px;
+    }
+    .site-logo {
+        height: 45px;
+    }
+    .site-title {
+        font-size: 18px;
+    }
+}
+.btn-secondary {
+    background: #f1f5f9;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.btn-secondary:hover {
+    background: #e2e8f0;
+}
+
+#certStatus {
+    font-size: 11px;
+    color: #94a3b8;
+    margin-right: 5px;
+}

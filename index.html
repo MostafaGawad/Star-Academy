@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مصمم شهادات أكاديمية النجوم</title>
+    
+    <script src="https://unpkg.com/fabric@5.3.0/dist/fabric.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="star academy logo1.png">
+    <link rel="apple-touch-icon" href="favicon.png">
+</head>
+<body>
+    <header class="top-bar">
+    <div class="logo-section">
+        <img src="star academy logo1.png" class="site-logo">
+    </div>
+    <h1 class="site-title">شهادات أكاديمية النجوم</h1>
+</header>
+    <div class="container">
+        <div class="sidebar">
+           <div class="control-group">
+    <label>إعدادات الشهادة:</label>
+    <div style="display: flex; flex-direction: column; gap: 5px;">
+        <input type="file" id="bgLoader" accept="image/*" style="display: none;">
+        <button type="button" onclick="document.getElementById('bgLoader').click()" class="btn-secondary">
+            📁 تغيير قالب الشهادة
+        </button>
+        <small id="certStatus">الحالة: يتم استخدام القالب الافتراضي</small>
+    </div>
+</div>
+
+            <div class="control-group">
+                <label>اسم اللاعب:</label>
+                <input type="text" id="nameInput" placeholder="اكتب الاسم هنا..." oninput="updatePreview()">
+            </div>
+
+            <div class="control-group">
+                <label> لون الخط:</label>
+                <input type="color" id="textColorPicker" oninput="updatePreview()">
+            </div>
+
+            <div class="control-group">
+                <label> العلامة المائية </label>
+                <input type="file" id="logoLoader" accept="image/*" onchange="addWatermark()">
+            </div>
+
+            <div class="control-group">
+                <label> إضافة شعار (لوجو):</label>
+                <input type="file" id="mainLogoLoader" accept="image/*" onchange="addMainLogo()">
+            </div>
+
+            <div class="control-group">
+                <label> شكل الإطار:</label>
+                <div class="custom-dropdown">
+                    <div class="selected-item" onclick="toggleDropdown()">اضغط لاختيار شكل الإطار ▾</div>
+                    <div class="dropdown-options" id="frameOptions">
+                        <div class="option no-frame" onclick="applyFrame('')">❌ بدون إطار</div>
+                        <div class="option" onclick="applyFrame('1.png')"><img src="1.png"></div>
+                        <div class="option" onclick="applyFrame('2.png')"><img src="2.png"></div>
+                        <div class="option" onclick="applyFrame('3.png')"><img src="3.png"></div>
+                        <div class="option" onclick="applyFrame('4.png')"><img src="4.png"></div>
+                        <div class="option" onclick="applyFrame('5.png')"><img src="5.png"></div>
+                        <div class="option" onclick="applyFrame('6.png')"><img src="6.png"></div>
+                        <div class="option" onclick="applyFrame('7.png')"><img src="7.png"></div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn-pdf" onclick="downloadPDF()">
+                <span class="icon">📄</span> تحميل الشهادة (PDF)
+            </button> 
+        </div>
+
+        <div class="canvas-area">
+            <canvas id="mainCanvas" width="1123" height="794"></canvas>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
